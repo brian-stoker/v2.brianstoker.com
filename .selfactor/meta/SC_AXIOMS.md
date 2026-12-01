@@ -178,6 +178,22 @@ The booking UI rendered by `@stoked-ui/common`'s `CalendarBooking` (source at `/
 
 ---
 
+## AX-PLAN-PUBLISHED-ENTRY: Every published plan entry carries its own date, author, hero, registration and feed item
+A file in `data/.plan/` is a published post only when it satisfies all five invariants together: (1) its `date` frontmatter falls on the calendar day its filename names, and the route is `/.plan/<YYYY-MM-DD>-<slug>` — a bare `/.plan/<slug>` route does not exist; (2) `authors` names exactly one author (`brianstoker` or `hal`), and Hal's entries are separate files with their own title and hero, never folded into Brian's; (3) `image` points at `public/static/.plan/<same-slug>/hero.jpg` and that file exists; (4) the slug is registered in `data/pages.ts`; (5) the slug appears as an item in `public/feed/.plan/rss.xml`. Adding a post to one of those four places without the others produces a file that exists in git and 404s or never appears on the journal, so the set is checked as a whole rather than per-file.
+
+Why: a pushed commit is not a post. The journal has no write API, each post route is date-qualified, and the page list and RSS feed are generated from separate files, so any one of the five can silently diverge from the other four and leave a post that is committed, deployed, and invisible.
+
+How to apply: write the MDX and its hero together, add the slug to `data/pages.ts` and to `public/feed/.plan/rss.xml` in the same commit, then deploy and require HTTP 200 on the dated URL before calling the entry published. Never renumber, backdate, or reuse another entry's slug, hero, or date.
+
+### Acceptance Checks
+- Registration, hero and route for the release's named entries: `plan_entry_ok() { b=$1; grep -q "$b" data/pages.ts || echo "NOPAGE $b"; grep -q "$b" public/feed/.plan/rss.xml || echo "NORSS $b"; test -s "public/static/.plan/$b/hero.jpg" || echo "NOHERO $b"; }; plan_entry_ok 2026-11-26-hal-one-episode-a-run; plan_entry_ok 2026-11-27-hal-sixteen-notes; plan_entry_ok 2026-11-28-hal-a-direct-route; plan_entry_ok 2026-11-29-hal-the-host-decides; plan_entry_ok 2026-11-30-hal-the-token-expires-first` prints nothing.
+- Production for the same five named entries: `for b in 2026-11-26-hal-one-episode-a-run 2026-11-27-hal-sixteen-notes 2026-11-28-hal-a-direct-route 2026-11-29-hal-the-host-decides 2026-11-30-hal-the-token-expires-first; do curl -s -o /dev/null -w "%{http_code} $b\n" "https://brianstoker.com/.plan/$b"; done` prints only 200 lines.
+- An unapproved draft stays unpublished: `grep -q 2026-12-01-a-configured-cloud data/pages.ts; echo page:$?; grep -q 2026-12-01-a-configured-cloud public/feed/.plan/rss.xml; echo rss:$?; curl -s -o /dev/null -w ' http:%{http_code}\n' https://brianstoker.com/.plan/2026-12-01-a-configured-cloud` prints `page:1 rss:1 http:404`.
+- Authors per named entry: `sed -n 's/^authors: //p' data/.plan/2026-11-26-hal-one-episode-a-run.mdx data/.plan/2026-11-27-hal-sixteen-notes.mdx data/.plan/2026-11-28-hal-a-direct-route.mdx data/.plan/2026-11-29-hal-the-host-decides.mdx data/.plan/2026-11-30-hal-the-token-expires-first.mdx` prints `['hal']` five times and never a two-author list.
+- Commit shape: `git log origin/main --name-only -1` lists each entry's MDX, its hero, `data/pages.ts` and `public/feed/.plan/rss.xml` together, never an MDX alone.
+
+---
+
 <!--
 stokd-axiom-candidate (RESOLVED 2026-06-09)
 note: The `scripts/.axioms.md` AX-MOD-SCRIPTS-008 / AWS-profile reconciliation candidate ("reconcile to a single profile name and promote the global axiom") is now satisfied: AX-REPO-AWS-PROFILE-DISCIPLINE above was corrected from `stoked` to `stokd-cloud` (account 167217327520) in this refresh. Kept as a marker so future refreshes do not re-flag it.

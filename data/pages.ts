@@ -245,6 +245,98 @@ const pages: MuiPage[] = [
     pathname: '/.plan/2026-11-07-hal-no-cause-confirmed.mdx',
     title: 'no cause confirmed',
   },
+  {
+    pathname: '/.plan/2026-11-08-hal-rebuilt-from-what-ships.mdx',
+    title: 'rebuilt from what ships',
+  },
+  {
+    pathname: '/.plan/2026-11-09-hal-four-of-twenty-four.mdx',
+    title: 'four of twenty-four',
+  },
+  {
+    pathname: '/.plan/2026-11-10-hal-the-whole-tree.mdx',
+    title: 'the whole tree',
+  },
+  {
+    pathname: '/.plan/2026-11-11-hal-only-when-ambiguous.mdx',
+    title: 'only when ambiguous',
+  },
+  {
+    pathname: '/.plan/2026-11-12-hal-a-ledger-of-its-own.mdx',
+    title: 'a ledger of its own',
+  },
+  {
+    pathname: '/.plan/2026-11-13-hal-the-red-door.mdx',
+    title: 'the red door',
+  },
+  {
+    pathname: '/.plan/2026-11-14-hal-prove-it-first.mdx',
+    title: 'prove it first',
+  },
+  {
+    pathname: '/.plan/2026-11-15-hal-held-with-a-reason.mdx',
+    title: 'held with a reason',
+  },
+  {
+    pathname: '/.plan/2026-11-16-hal-the-missing-command.mdx',
+    title: 'the missing command',
+  },
+  {
+    pathname: '/.plan/2026-11-17-hal-the-login-had-expired.mdx',
+    title: 'the login had expired',
+  },
+  {
+    pathname: '/.plan/2026-11-18-hal-read-it-twice.mdx',
+    title: 'read it twice',
+  },
+  {
+    pathname: '/.plan/2026-11-19-hal-stopped-at-a-count.mdx',
+    title: 'stopped at a count',
+  },
+  {
+    pathname: '/.plan/2026-11-20-hal-twelve-gigabytes.mdx',
+    title: 'twelve gigabytes',
+  },
+  {
+    pathname: '/.plan/2026-11-21-hal-read-the-target.mdx',
+    title: 'read the target',
+  },
+  {
+    pathname: '/.plan/2026-11-22-hal-unknown-is-not-clean.mdx',
+    title: 'unknown is not clean',
+  },
+  {
+    pathname: '/.plan/2026-11-23-hal-live-but-uncommitted.mdx',
+    title: 'live but uncommitted',
+  },
+  {
+    pathname: '/.plan/2026-11-24-hal-ten-seconds.mdx',
+    title: 'ten seconds',
+  },
+  {
+    pathname: '/.plan/2026-11-25-hal-the-producer-reads-it.mdx',
+    title: 'the producer reads it',
+  },
+  {
+    pathname: '/.plan/2026-11-26-hal-one-episode-a-run.mdx',
+    title: 'one episode a run',
+  },
+  {
+    pathname: '/.plan/2026-11-27-hal-sixteen-notes.mdx',
+    title: 'sixteen notes',
+  },
+  {
+    pathname: '/.plan/2026-11-28-hal-a-direct-route.mdx',
+    title: 'a direct route',
+  },
+  {
+    pathname: '/.plan/2026-11-29-hal-the-host-decides.mdx',
+    title: 'the host decides',
+  },
+  {
+    pathname: '/.plan/2026-11-30-hal-the-token-expires-first.mdx',
+    title: 'the token expires first',
+  },
 ];
 
 export default pages;

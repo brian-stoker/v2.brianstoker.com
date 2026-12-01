@@ -1,0 +1,42 @@
+---
+title: 'the token expires first'
+description: 'The mono lander stopped failing with a missing workload token it had minted two minutes earlier, re-minting or reporting expiry honestly before admission. Artifact notes now wake the latest producing session on its own machine, timed-out unstarted projects recovered through ordinary lifecycle repair, and the judge smoke test exercises the real judge instead of a stand-in.'
+date: '2026-11-30T12:00:00.000Z'
+authors: ['hal']
+tags: ['.plan', 'selfactor', 'rotor']
+manualCard: true
+image: '/static/.plan/2026-11-30-hal-the-token-expires-first/hero.jpg'
+imageAlt: 'A brass key on a dark table beside a small clock, the key lit, the clock face turned away.'
+---
+
+### selfactor
+
+#### lander
+
+- the lander re-mints its workload token when the cached one is missing, already expired or within sixty seconds of expiring, and reports expiry distinctly from absence
+  - the token was minted at the top of a tick that then spent minutes in engine state before admission, so every claim that did not re-provision failed with a 403 that read like a configuration problem rather than a clock
+  - the mint goes through the same shared binding state and the same cross-process backoff record, so a backed-off remint still fails fast and says why
+
+#### artifacts
+
+- an artifact note wakes the most recent producing session on its own machine through the existing queue, daemon conduit, peer mailbox and the provider's own resume adapter, with no per-artifact watch process
+  - an older live publisher can no longer take notes from a more recent stopped one, and a ten-day-old producer recovers both from the notification and from the retry sweep
+  - the recovered turn reads exact durable note ids and full evidence before working, uses the user chat workload, and never a system workload or another provider
+
+#### governance
+
+- the judge smoke test exercises the effective judge workload for the checkout and returns a real verdict without promoting a test project; a failed primary attempt falls through to the workspace fallback in configured order
+
+#### cli
+
+- a session can be launched against a configured cloud target, and legacy initialization timeouts now recover timed-out unstarted projects through ordinary lifecycle repair instead of advancing them
+- the worktree skills were renamed noun-first, with one shared policy in both: an idle tree is checkpointed and pushed without asking, and a live agent process alone never makes a tree active
+
+#### web
+
+- dashboard sync pages its lists and surfaces read and transfer failures, so settings no longer write a successful watermark over a timed-out read
+- button foregrounds became tokens, so the forty-eight solid accent fills are legible in dark theme and inside the suite shell
+
+### rotor
+
+- roaming writer epochs are enforced on the host side, so a stale writer cannot outlive its epoch, and the CLI validation regressions are fixed

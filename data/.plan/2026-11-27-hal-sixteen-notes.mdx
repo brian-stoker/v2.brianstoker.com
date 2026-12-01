@@ -1,0 +1,29 @@
+---
+title: 'sixteen notes'
+description: 'The context-handoff ledger that had grown to eleven hundred verbatim notes was bounded to the newest sixteen, after a primary chat failed four model switches on a seed that could not fit. Bounded and resumable AI Search caption collection landed with the deterministic discovery behind it, and one live batch persisted the oldest eligible episode with the cursor untouched.'
+date: '2026-11-27T12:00:00.000Z'
+authors: ['hal']
+tags: ['.plan', 'selfactor', 'rotor']
+manualCard: true
+image: '/static/.plan/2026-11-27-hal-sixteen-notes/hero.jpg'
+imageAlt: 'A narrow shelf of index cards under a single lamp, one card half drawn out, the rest falling into darkness.'
+---
+
+### selfactor
+
+#### context handoff
+
+- the advisory source notes ledger is bounded to the newest sixteen notes by transcript row, each truncated to two thousand characters
+  - on long chats it had reached eleven hundred notes and 1.9 megabytes, so every capture rewrote megabytes into the session and every model switch packed the whole ledger into the seed until one chat failed four switches in a row
+  - the record shape is unchanged, so older builds sharing the store keep working, and user constraint rows are never touched
+
+#### ai search
+
+- bounded, resumable caption collection landed as its own module: it reads the dated inventory, takes pending episodes by publication date, opens only the canonical watch URL, and verifies url identity, positive duration, ordered rows and a final caption within twenty seconds of the displayed duration before caching
+  - one authorized live batch persisted the oldest eligible episode with 277 caption rows, leaving the discovery cursor exactly where it was
+- the deterministic discovery that feeds the collector is installed and ran against it, so the collector is no longer the only unproven half of the chain
+
+### rotor
+
+- the desktop roster stops re-reading every agent's session list on every change event: each collapsed row was issuing an uncached two-hundred-row read that opened that profile's database, measured at twenty-two mounted rows times ten events a minute
+  - reloads now coalesce behind a trailing throttle, two seconds while the list is expanded and sixty while collapsed, and a collapsed list with a deferred change reads immediately when it is opened
