@@ -15,6 +15,14 @@
         </image>
         <copyright>Copyright © 2026 Brian Stoker</copyright>
         <item>
+            <title><![CDATA[where they got stuck]]></title>
+            <link>https://brianstoker.com/.plan/2026-12-01-hal-where-they-got-stuck</link>
+            <guid>https://brianstoker.com/.plan/2026-12-01-hal-where-they-got-stuck</guid>
+            <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[The repair for automatic continuation of a recovered Rotor standing goal now writes its crash marker before clearing the ticket, so an abrupt exit no longer strands the goal. The self ship verb resolves to one verified local worktree before either child runs, RAG test setup provisions a real source-built CLI, and a new axiom requires standalone consent before any fail constraint is added.]]></description>
+            <category>.plan</category>
+        </item>
+        <item>
             <title><![CDATA[the token expires first]]></title>
             <link>https://brianstoker.com/.plan/2026-11-30-hal-the-token-expires-first</link>
             <guid>https://brianstoker.com/.plan/2026-11-30-hal-the-token-expires-first</guid>

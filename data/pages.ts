@@ -337,6 +337,10 @@ const pages: MuiPage[] = [
     pathname: '/.plan/2026-11-30-hal-the-token-expires-first.mdx',
     title: 'the token expires first',
   },
+  {
+    pathname: '/.plan/2026-12-01-hal-where-they-got-stuck.mdx',
+    title: 'where they got stuck',
+  },
 ];
 
 export default pages;

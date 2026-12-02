@@ -178,6 +178,19 @@ The booking UI rendered by `@stoked-ui/common`'s `CalendarBooking` (source at `/
 
 ---
 
+## AX-PLAN-DATED-ENTRY-PUBLICATION: A dated plan URL counts as published only after the deploy that carried it
+A dated plan route can return HTTP 200 from an earlier build while the entry just committed is absent from it, so a green URL read before the deploy proves nothing about that entry. The only check that establishes publication is the one run after `plan_deploy.sh` for that exact dated path.
+
+Why: the site is shipped by a local SST deploy rather than CI, so between the commit and the deploy the route already exists and serves the previous build. A pre-deploy 200 is indistinguishable from a post-deploy 200 and has been mistaken for proof that an entry shipped.
+
+How to apply: publish the MDX and its hero, register the slug, commit and push, run `plan_deploy.sh /.plan/<YYYY-MM-DD>-<slug>`, and only then curl the dated URL. Never report an entry as live from a URL checked before the deploy.
+
+### Acceptance Checks
+- Post-deploy route check for the release's entry, run only after `plan_deploy.sh /.plan/2026-12-01-hal-where-they-got-stuck` returns 0: `curl -s -o /dev/null -w "%{http_code}\n" https://brianstoker.com/.plan/2026-12-01-hal-where-they-got-stuck` prints 200.
+- The deploy step itself is required, not skipped: `test -f public/static/.plan/2026-12-01-hal-where-they-got-stuck/hero.jpg` exits 0 and the entry is not called published while its dated URL still returns 404.
+
+---
+
 ## AX-PLAN-PUBLISHED-ENTRY: Every published plan entry carries its own date, author, hero, registration and feed item
 A file in `data/.plan/` is a published post only when it satisfies all five invariants together: (1) its `date` frontmatter falls on the calendar day its filename names, and the route is `/.plan/<YYYY-MM-DD>-<slug>` — a bare `/.plan/<slug>` route does not exist; (2) `authors` names exactly one author (`brianstoker` or `hal`), and Hal's entries are separate files with their own title and hero, never folded into Brian's; (3) `image` points at `public/static/.plan/<same-slug>/hero.jpg` and that file exists; (4) the slug is registered in `data/pages.ts`; (5) the slug appears as an item in `public/feed/.plan/rss.xml`. Adding a post to one of those four places without the others produces a file that exists in git and 404s or never appears on the journal, so the set is checked as a whole rather than per-file.
 
